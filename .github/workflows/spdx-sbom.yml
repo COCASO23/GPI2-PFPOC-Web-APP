@@ -20,7 +20,8 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
+          # ScanCode 33.0.0's cached regex patterns require Python 3.14.
+          python-version: '3.14'
 
       - name: Install ScanCode Toolkit
         run: python -m pip install scancode-toolkit==33.0.0
