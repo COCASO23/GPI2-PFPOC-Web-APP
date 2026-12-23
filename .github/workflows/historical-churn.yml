@@ -1,0 +1,28 @@
+name: Historical churn report
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  churn-report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout full repository history
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Generate monthly churn report
+        run: python3 .github/scripts/generate_churn_report.py "$RUNNER_TEMP/churn-report"
+
+      - name: Upload churn report
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-churn-report-${{ github.run_id }}
+          path: ${{ runner.temp }}/churn-report/
+          if-no-files-found: error
