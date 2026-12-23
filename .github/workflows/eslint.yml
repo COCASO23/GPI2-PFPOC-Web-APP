@@ -3,7 +3,11 @@ name: ESLint
 
 on:
   push:
+    paths:
+      - 'src/**'
   pull_request:
+    paths:
+      - 'src/**'
 
 jobs:
   eslint:
