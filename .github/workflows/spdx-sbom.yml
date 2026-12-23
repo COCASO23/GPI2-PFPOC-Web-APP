@@ -1,0 +1,36 @@
+name: SPDX SBOM
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-sbom:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install ScanCode Toolkit
+        run: python -m pip install scancode-toolkit==33.0.0
+
+      - name: Generate SPDX SBOM
+        run: scancode -clpi --spdx-tv "$RUNNER_TEMP/sbom.spdx" .
+
+      - name: Upload SPDX SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: spdx-sbom-${{ github.run_id }}
+          path: ${{ runner.temp }}/sbom.spdx
+          if-no-files-found: error
