@@ -19,6 +19,6 @@ jobs:
       - name: Calcular frecuencia de despliegue
         uses: DeveloperMetrics/deployment-frequency@main
         with:
-          workflows: 'eslint.yml'
+          workflows: 'ESLint'
           # Token automático de GitHub
           actions-token: "${{ secrets.GITHUB_TOKEN }}"
