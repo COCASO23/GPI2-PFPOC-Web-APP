@@ -3,6 +3,10 @@ name: Métrica de frecuencia de despliegue (DORA)
 on:
   #Ejecución manual
   workflow_dispatch:
+  workflow_run:
+    workflows: ["ESLint"]
+    types: [completed] #Al completarse eslint
+    branches: [main]
 
 permissions:
   actions: read
@@ -15,7 +19,6 @@ jobs:
       - name: Calcular frecuencia de despliegue
         uses: DeveloperMetrics/deployment-frequency@main
         with:
-          # Nombre exacto de tu workflow de despliegue a producción
           workflows: 'eslint.yml'
-          # Token automático de GitHub (no necesitas crear ningún secreto)
+          # Token automático de GitHub
           actions-token: "${{ secrets.GITHUB_TOKEN }}"
