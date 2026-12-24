@@ -11,14 +11,23 @@ on:
 permissions:
   actions: read
   contents: read
+  pull-requests: read
 
 jobs:
   calcular-frecuencia:
     runs-on: ubuntu-latest
     steps:
       - name: Calcular frecuencia de despliegue
-        uses: DeveloperMetrics/deployment-frequency@main
+        uses: DeveloperMetrics/deployment-frequency@main #La acción del marketplace
         with:
           workflows: 'ESLint'
-          # Token automático de GitHub
+          #Token automático de GitHub
+          actions-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Calcular lead time for changes
+        uses: DeveloperMetrics/lead-time-for-changes@main
+        with:
+          workflows: 'ESLint'
+          default-branch: main
+          commit-counting-method: first
           actions-token: "${{ secrets.GITHUB_TOKEN }}"
